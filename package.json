@@ -81,6 +81,7 @@
     "postcss": "^8.5.26",
     "sharp": "^0.35.5",
     "source-map-js": "^1.2.2",
-    "deepmerge-ts": "^8.0.2"
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.1"
   }
 }
