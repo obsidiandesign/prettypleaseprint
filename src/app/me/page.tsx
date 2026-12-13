@@ -8,7 +8,7 @@ import { relativeTime } from "@/lib/catalog";
 import { AppHeader } from "@/components/app-header";
 import { Kicker, StatusChip } from "@/components/ui";
 
-import type { StoryStatus } from "@prisma/client";
+import type { StoryStatus } from "@/generated/prisma/client";
 
 export const dynamic = "force-dynamic";
 

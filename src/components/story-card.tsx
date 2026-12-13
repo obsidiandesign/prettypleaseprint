@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Story, User } from "@prisma/client";
+import type { Story, User } from "@/generated/prisma/client";
 
 import { relativeTime } from "@/lib/catalog";
 import { storyRef } from "@/lib/scope";

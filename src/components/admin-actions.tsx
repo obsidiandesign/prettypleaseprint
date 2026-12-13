@@ -1,5 +1,5 @@
 import { clearFlag, declineStory, flagStory, sendToPrep } from "@/app/actions/stories";
-import type { StoryStatus } from "@prisma/client";
+import type { StoryStatus } from "@/generated/prisma/client";
 
 /**
  * The printer owner's controls for one ticket.

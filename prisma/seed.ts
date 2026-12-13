@@ -20,11 +20,18 @@
  * Idempotent: re-running it updates the name, and mints a new link only while
  * the admin still has no password. It never resets an existing one.
  */
-import { PrismaClient } from "@prisma/client";
-
+import { makeClient } from "./make-client";
 import { RESET_TTL_MINUTES, newResetToken, resetIdentifier } from "./reset-token";
 
-const db = new PrismaClient();
+// Prisma 7 no longer loads `.env` for you. Real environment variables (the
+// migrator container, CI) win; a missing file is normal there.
+try {
+  process.loadEnvFile();
+} catch {
+  // no .env here
+}
+
+const db = makeClient();
 
 // Mirrors src/lib/tokens.ts. Duplicated so the seed runs without the app's
 // module graph (and its "server-only" imports).

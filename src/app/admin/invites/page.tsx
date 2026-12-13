@@ -1,4 +1,4 @@
-import type { Invite } from "@prisma/client";
+import type { Invite } from "@/generated/prisma/client";
 
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/authz";

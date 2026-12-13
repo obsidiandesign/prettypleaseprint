@@ -1,6 +1,6 @@
 import { advanceFeature, declineFeature } from "@/app/actions/features";
 import { featureLabel, nextFeatureStatus } from "@/lib/scope";
-import type { FeatureStatus } from "@prisma/client";
+import type { FeatureStatus } from "@/generated/prisma/client";
 
 /**
  * The printer owner's controls for one feature request — the print

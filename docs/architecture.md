@@ -469,6 +469,7 @@ off at `/admin/benefits`, and it starts **off**.
 prisma/
   schema.prisma          auth tables (Better Auth's shapes) + domain models
   seed.ts                bootstraps the single admin, prints its setup link
+  make-client.ts         the one place a PrismaClient is built (pg adapter, pool, schema)
   reset-token.ts         set-password token format, shared with the app
 src/lib/
   auth.ts                Better Auth config — the invite gate lives here

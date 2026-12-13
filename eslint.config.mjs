@@ -9,7 +9,7 @@ import nextTypescript from "eslint-config-next/typescript";
 
 const config = [
   {
-    ignores: [".next/**", "node_modules/**", "Pretty Please Print/**", "public/**", "next-env.d.ts", "docs/**"],
+    ignores: [".next/**", "node_modules/**", "Pretty Please Print/**", "public/**", "next-env.d.ts", "docs/**", "src/generated/**"],
   },
   ...coreWebVitals,
   ...nextTypescript,
