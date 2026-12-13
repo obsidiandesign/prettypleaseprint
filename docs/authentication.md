@@ -218,7 +218,7 @@ export function storyScope(actor: Actor): Prisma.StoryWhereInput {
 else's story — a 403 would confirm the story exists. `requireAdmin` does the
 same for admin-only routes.
 
-`src/middleware.ts` only checks that a session cookie is *present*, to redirect
+`src/proxy.ts` only checks that a session cookie is *present*, to redirect
 early instead of flashing a shell. It is deliberately not the boundary: a
 forged cookie gets past it and no further. The real checks run in every page
 and every server action.
@@ -273,7 +273,7 @@ minutes is not long.
 - **Session cookie caching is off.** It would trust a signed snapshot without
   a database lookup, which makes sign-out lag by the cache lifetime. A DAST
   probe caught exactly that; see [the security audit](security-audit.md).
-- **CSP carries a per-request nonce** minted in `src/middleware.ts`, so
+- **CSP carries a per-request nonce** minted in `src/proxy.ts`, so
   `script-src` needs no `'unsafe-inline'`. Every script tag on a rendered page
   carries it.
 - **Rate limiting** is on, in Postgres, with the password paths capped well

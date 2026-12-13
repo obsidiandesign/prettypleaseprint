@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { usePasskeySupport } from "@/lib/use-passkey-support";
 import { Button, Input, Label, Notice } from "@/components/ui";
 
 /**
@@ -18,11 +19,10 @@ export function SignInForm({ next }: { next: string }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [passkeySupported, setPasskeySupported] = useState(false);
+  const passkeySupported = usePasskeySupport();
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.PublicKeyCredential) return;
-    setPasskeySupported(true);
 
     // Conditional UI: if the browser already holds a passkey for this site it
     // offers it straight from the username field, with no click at all.

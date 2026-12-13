@@ -76,6 +76,12 @@ const STEPS: Array<{ key: Step; label: string; where: Prisma.AuditEventWhereInpu
 /** Rows per page. The log only grows, so the page has to stop somewhere. */
 const PAGE_SIZE = 50;
 
+/** A named function, not an inline `Date.now()`: the render-purity lint rule
+ *  cannot tell a server component that runs once per request from a client one. */
+function dayAgo(): Date {
+  return new Date(Date.now() - 86_400_000);
+}
+
 /** One URL per view, so a page can be linked to and the back button works. */
 function auditHref(lens: Lens, step: Step | undefined, page: number): string {
   const q = new URLSearchParams();
@@ -136,7 +142,7 @@ export default async function AuditPage({
     db.auditEvent.count({
       where: {
         action: { in: [...REFUSALS] },
-        at: { gt: new Date(Date.now() - 86_400_000) },
+        at: { gt: dayAgo() },
       },
     }),
     refusals(),

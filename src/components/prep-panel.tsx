@@ -24,6 +24,7 @@ export function PrepPanel({ storyId, downloadName, error }: { storyId: number; d
     setProgress(0);
     const result = await postWithProgress(`/api/stories/${storyId}/prepared`, new FormData(event.currentTarget), setProgress);
     if (result.status === 200) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate full page load: the ticket page must re-read the attached file
       window.location.assign(`/story/${storyId}?toast=${encodeURIComponent("Prepared file attached")}`);
       return;
     }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePasskeySupport } from "@/lib/use-passkey-support";
 
 /**
  * The one prompt that gets people onto passkeys.
@@ -17,22 +18,44 @@ import Link from "next/link";
  */
 const DISMISSED_KEY = "ppp.passkey-nudge-dismissed";
 
+// Dismissal lives in sessionStorage, read as an external store so the first
+// client render matches the server (banner hidden) and nothing flashes. The
+// module-level flag covers storage that throws: the click still hides it.
+let dismissedThisPage = false;
+const listeners = new Set<() => void>();
+
+function subscribeDismissed(onChange: () => void) {
+  listeners.add(onChange);
+  return () => listeners.delete(onChange);
+}
+
+function readDismissed(): boolean {
+  if (dismissedThisPage) return true;
+  try {
+    return sessionStorage.getItem(DISMISSED_KEY) === "1";
+  } catch {
+    // Private mode or blocked storage — showing it is the safe default.
+    return false;
+  }
+}
+
+function dismiss() {
+  dismissedThisPage = true;
+  try {
+    sessionStorage.setItem(DISMISSED_KEY, "1");
+  } catch {
+    /* dismissal just will not stick; the banner is not worth an error */
+  }
+  listeners.forEach((l) => l());
+}
+
 export function PasskeyNudge() {
-  const [show, setShow] = useState(false);
+  // Rendering server-side would flash the banner before we know whether
+  // this browser can even do WebAuthn, so it stays hidden until we do.
+  const supported = usePasskeySupport();
+  const dismissed = useSyncExternalStore(subscribeDismissed, readDismissed, () => true);
 
-  useEffect(() => {
-    // Rendering server-side would flash the banner before we know whether
-    // this browser can even do WebAuthn.
-    if (typeof window === "undefined" || !window.PublicKeyCredential) return;
-    try {
-      if (sessionStorage.getItem(DISMISSED_KEY) === "1") return;
-    } catch {
-      // Private mode or blocked storage — showing it is the safe default.
-    }
-    setShow(true);
-  }, []);
-
-  if (!show) return null;
+  if (!supported || dismissed) return null;
 
   return (
     <div className="border-b-[3px] border-ink bg-aqua-wash">
@@ -52,14 +75,7 @@ export function PasskeyNudge() {
         </Link>
         <button
           type="button"
-          onClick={() => {
-            try {
-              sessionStorage.setItem(DISMISSED_KEY, "1");
-            } catch {
-              /* dismissal just will not stick; the banner is not worth an error */
-            }
-            setShow(false);
-          }}
+          onClick={dismiss}
           className="cursor-pointer rounded-chip border-2 border-transparent px-[13.2px] py-[7px] text-[13.5px] font-bold text-ink-2 hover:border-ink hover:bg-porcelain"
         >
           Not now

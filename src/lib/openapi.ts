@@ -27,7 +27,7 @@ import { NOTIFICATION_LIMIT_MAX } from "@/lib/notifications";
  *     that endpoint answers 200 to anybody with no session — it would hand a
  *     stranger the list of which auth plugins this deployment runs and every
  *     path they expose, while the app's own document next door sits behind a
- *     session. Middleware answers 404 for it; see `src/middleware.ts`.
+ *     session. Middleware answers 404 for it; see `src/proxy.ts`.
  *     (Importing the generator function directly would have avoided mounting
  *     anything, but Better Auth 1.7.1 declares that export in its types and
  *     does not actually re-export it at runtime.)
