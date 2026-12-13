@@ -4,15 +4,15 @@
 // `next/typescript` adds typescript-eslint's recommended rules. Typechecking
 // itself stays with `tsc --noEmit`; this catches what the compiler accepts but
 // is wrong: a hook called conditionally, an unused import, a stray `any`.
-import { FlatCompat } from "@eslint/eslintrc";
-
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
+import coreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
 const config = [
   {
     ignores: [".next/**", "node_modules/**", "Pretty Please Print/**", "public/**", "next-env.d.ts", "docs/**"],
   },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...coreWebVitals,
+  ...nextTypescript,
 ];
 
 export default config;

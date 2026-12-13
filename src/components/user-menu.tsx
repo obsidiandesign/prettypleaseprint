@@ -95,6 +95,7 @@ export function UserMenu({
             type="button"
             onClick={async () => {
               await authClient.signOut();
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate full page load: sign-out must drop all client state, not soft-navigate
               window.location.assign("/signin");
             }}
             className="stamp mt-[13.2px] w-full cursor-pointer rounded-chip border-[3px] border-ink bg-cream-2 px-[17.6px] py-[9px] text-[14px] font-bold text-ink hover:bg-cherry-wash"

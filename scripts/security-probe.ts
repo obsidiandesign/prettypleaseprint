@@ -786,7 +786,7 @@ async function main() {
         "a cookie outliving its row is a credential left on disk for no reason");
 
   /*
-   * The regression guard for the cookie re-stamp in `src/middleware.ts`.
+   * The regression guard for the cookie re-stamp in `src/proxy.ts`.
    *
    * Better Auth slides a session in two places, and only one of them survives
    * a React Server Component render: the database row is pushed out, but Next
@@ -808,7 +808,7 @@ async function main() {
   probe("A07-session-slides", "a page render pushes the cookie out too",
         Math.abs(navMaxAge - SESSION_IDLE_SECONDS) <= 60,
         `GET /board returned Max-Age=${navMaxAge}, expected ~${SESSION_IDLE_SECONDS} — ` +
-        "restampSession() in src/middleware.ts is not firing, so the cookie " +
+        "restampSession() in src/proxy.ts is not firing, so the cookie " +
         "will die under an active user while their session row is still alive");
 
   // ---------------------------------------------------------------------

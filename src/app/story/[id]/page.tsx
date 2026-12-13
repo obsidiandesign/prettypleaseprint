@@ -8,7 +8,7 @@ import { isHttpUrl } from "@/lib/stories";
 import { dedupeSpools, listSpools } from "@/lib/bambuddy";
 import { materialOf, ticketMaterial } from "@/lib/materials";
 import { COLOUR_EDITABLE, statusLabel } from "@/lib/scope";
-import { ColourSlots, type ColourSlot } from "@/components/colour-slots";
+import { ColourSlots, type ColourSlot, type ShelfSpool } from "@/components/colour-slots";
 import { AppHeader } from "@/components/app-header";
 import { Fact, Notice, StatusChip } from "@/components/ui";
 import { AdminActions } from "@/components/admin-actions";
@@ -367,17 +367,21 @@ async function EditableColours({
   // recorded is PLA, as every one was before materials.
   // An unrecognised material offers no spools: the API refuses those edits too.
   const wanted = ticketMaterial(material)?.key;
+  // Fetch inside the try, render outside it: React's error-boundary lint rule
+  // rejects JSX built in a try block, and a rejected fetch is the only thing
+  // this has to catch.
+  let spools: ShelfSpool[] | null;
   try {
-    const spools = dedupeSpools((await listSpools()).filter((s) => wanted !== undefined && materialOf(s.material)?.key === wanted)).map((s) => ({
+    spools = dedupeSpools((await listSpools()).filter((s) => wanted !== undefined && materialOf(s.material)?.key === wanted)).map((s) => ({
       id: s.id,
       name: s.color_name ?? "Unnamed",
       hex: s.rgba,
       memberIds: s.memberIds,
     }));
-    return <ColourSlots storyId={storyId} slots={slots} spools={spools} from={`/story/${storyId}`} />;
   } catch {
-    return <ColourSlots storyId={storyId} slots={slots} spools={null} inventoryError from={`/story/${storyId}`} />;
+    spools = null;
   }
+  return <ColourSlots storyId={storyId} slots={slots} spools={spools} inventoryError={spools === null} from={`/story/${storyId}`} />;
 }
 
 /** "3 h 20 min", "45 min" — from the sliced file, so a real figure, not a guess. */

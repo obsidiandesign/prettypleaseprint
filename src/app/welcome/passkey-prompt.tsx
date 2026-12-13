@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { usePasskeySupport } from "@/lib/use-passkey-support";
 import { Button, Notice } from "@/components/ui";
 
 type State = "idle" | "working" | "done" | "error";
@@ -11,13 +12,7 @@ export function PasskeyPrompt({ deviceHint }: { deviceHint: string }) {
   const router = useRouter();
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState<string | null>(null);
-  const [supported, setSupported] = useState(false);
-
-  useEffect(() => {
-    setSupported(
-      typeof window !== "undefined" && !!window.PublicKeyCredential,
-    );
-  }, []);
+  const supported = usePasskeySupport();
 
   async function add() {
     setState("working");

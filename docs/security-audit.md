@@ -159,7 +159,7 @@ ZAP flagged the missing header. Adding one naively would have been decorative:
 Next.js hydrates from an inline bootstrap script, so a nonce-less policy has
 to allow `'unsafe-inline'` in `script-src`.
 
-Instead [`src/middleware.ts`](../src/middleware.ts) mints a per-request nonce and
+Instead [`src/proxy.ts`](../src/proxy.ts) mints a per-request nonce and
 Next stamps it onto its own scripts. Verified on the built output: **every
 `<script>` tag carries the nonce, zero do not, and the nonce differs per
 request.**
@@ -372,7 +372,7 @@ returned no `Set-Cookie` at all where `GET /api/stories` returned
 At thirty days nobody would ever have noticed. At twenty minutes it signs
 people out mid-task with a live session behind them — the kind of failure that
 gets "fixed" by asking for the window to be made long again.
-[`src/middleware.ts`](../src/middleware.ts) now re-stamps the cookie on page
+[`src/proxy.ts`](../src/proxy.ts) now re-stamps the cookie on page
 navigations (and only there — `/api/*` responses set it themselves, and
 re-stamping there would resurrect the cookie `/api/auth/sign-out` had just
 deleted). This is safe because the cookie is not the authority: it carries a

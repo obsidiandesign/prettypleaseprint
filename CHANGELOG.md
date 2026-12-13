@@ -305,6 +305,15 @@ Notable changes. Every entry names a released version; deployments pin
 
 ### Changed
 
+- **Next.js 16.** `src/middleware.ts` is now `src/proxy.ts` (Next renamed the
+  convention; behaviour is the same: the CSP nonce, the sign-in redirect and
+  the session re-stamp), and the upload body cap is set through
+  `experimental.proxyClientMaxBodySize`, the new name for
+  `middlewareClientMaxBodySize`. Builds use Turbopack. ESLint now loads
+  `eslint-config-next` directly instead of through `FlatCompat`, and the
+  passkey-support checks use `useSyncExternalStore` instead of setting state
+  in an effect. Nothing to change in a deployment.
+
 - **Cancelling a request in Bambuddy declines it.** A ticket whose every
   print-queue entry was cancelled, skipped or removed in Bambuddy, with
   nothing printed or failed, now reads `Declined` ("All 4 prints were

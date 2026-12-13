@@ -32,7 +32,7 @@ const PUBLIC_PREFIXES = ["/signin", "/invite", "/set-password"];
 
 const isProd = process.env.NODE_ENV === "production";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   const nonce = newNonce();

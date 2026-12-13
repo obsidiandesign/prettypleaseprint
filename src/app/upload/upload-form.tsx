@@ -97,6 +97,7 @@ export function UploadForm({
     const result = await postWithProgress("/api/stories", new FormData(event.currentTarget), setProgress);
     const story = result.json?.story as { id?: number } | undefined;
     if (result.status === 201 && story?.id) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate full page load: the new ticket page must render fresh from the server
       window.location.assign(`/story/${story.id}?sent=1`);
       return;
     }

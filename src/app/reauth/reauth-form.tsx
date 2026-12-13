@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { usePasskeySupport } from "@/lib/use-passkey-support";
 import { Button, Input, Label, Notice } from "@/components/ui";
 
 /**
@@ -28,13 +29,7 @@ export function ReauthForm({
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [passkeySupported, setPasskeySupported] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.PublicKeyCredential) {
-      setPasskeySupported(true);
-    }
-  }, []);
+  const passkeySupported = usePasskeySupport();
 
   async function withPasskey() {
     setError(null);

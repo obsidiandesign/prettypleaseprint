@@ -4,7 +4,7 @@
  *
  * Its own module because `src/lib/auth.ts` hands these to Better Auth while
  * the registration and set-password forms render them as hints and as
- * `minLength` attributes, and `src/middleware.ts` needs the session window.
+ * `minLength` attributes, and `src/proxy.ts` needs the session window.
  * Importing `auth.ts` into a client component or into middleware would drag
  * the database and `server-only` where neither belongs, and a rule stated
  * twice is a rule that drifts.
@@ -42,7 +42,7 @@ export const PASSWORD_MAX = 128;
 /**
  * How long a session survives with nobody touching it: twenty minutes.
  *
- * Stated here rather than inline in `auth.ts` because `src/middleware.ts`
+ * Stated here rather than inline in `auth.ts` because `src/proxy.ts`
  * needs the same number — see the cookie re-stamp there — and these two
  * disagreeing would either log people out early or keep a cookie alive past
  * the session it names.
