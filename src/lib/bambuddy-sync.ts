@@ -1,5 +1,5 @@
 import "server-only";
-import type { Prisma, StoryStatus } from "@prisma/client";
+import type { Prisma, StoryStatus } from "@/generated/prisma/client";
 
 import { db } from "@/lib/db";
 import { materialByKey, ticketMaterial } from "@/lib/materials";

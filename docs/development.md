@@ -6,9 +6,9 @@
 
 | | |
 | --- | --- |
-| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Auth | [Better Auth](https://better-auth.com) 1.7 — username/password, passkeys, breach check, admin plugin |
-| Data | Prisma 6 → PostgreSQL 17 |
+| Data | Prisma 7 (pg driver adapter) → PostgreSQL 17 |
 | Styling | Tailwind v4, design tokens from the handoff as CSS variables |
 | Local infra | Docker Compose: Postgres, Mailpit (mail) |
 | Print farm | a Bambuddy instance on the LAN — see [Bambuddy and the sync](deployment.md#bambuddy-and-the-sync) |
@@ -26,6 +26,13 @@ npm run db:migrate
 npm run db:seed               # creates the one admin from ADMIN_EMAIL/ADMIN_NAME
 npm run dev
 ```
+
+Prisma 7 generates its client into `src/generated/` (gitignored) instead of
+`node_modules`, so `npm install` no longer creates it. `npm run dev`,
+`npm run typecheck` and `npm run db:migrate` generate it for you; after a
+schema change, or in a fresh checkout before running a script directly, run
+`npm run db:generate`. It also stopped reading `.env` on its own, which is why
+`prisma.config.ts` and the seed load it explicitly.
 
 `npm run db:seed` prints a one-use link for the admin to choose a username and
 a password — open it, then invite people from `/admin/invites`. In development

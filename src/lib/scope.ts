@@ -6,7 +6,7 @@
  * imported by tests and probes and exercised directly, rather than being
  * re-implemented (and drifting) wherever they need checking.
  */
-import type { FeatureStatus, Prisma, StoryStatus } from "@prisma/client";
+import type { FeatureStatus, Prisma, StoryStatus } from "@/generated/prisma/client";
 
 export type Actor = {
   id: string;

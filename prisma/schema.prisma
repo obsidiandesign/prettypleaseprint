@@ -7,12 +7,17 @@
 //   * Domain    — Invite/Story/Comment/Notification, from the handoff data model.
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  // Generated into the source tree (and gitignored): Prisma 7 no longer writes
+  // the client into node_modules. `npm run build`, CI and the Dockerfile all
+  // run `prisma generate`.
+  output = "../src/generated/prisma"
 }
 
+// The connection URL lives in prisma.config.ts, and the app and scripts reach
+// the database through the pg driver adapter (prisma/make-client.ts).
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // ===========================================================================

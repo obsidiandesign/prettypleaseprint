@@ -14,7 +14,7 @@
  * Point it at a development database only.
  */
 import "./_env";
-import { PrismaClient } from "@prisma/client";
+import { makeClient } from "../prisma/make-client";
 import { db } from "../src/lib/db";
 import { createInvite, mailConfigured } from "../src/lib/invites";
 import { issuePasswordSetupUrl } from "../src/lib/password-reset";
@@ -573,7 +573,7 @@ async function main() {
         (await db.user.count({ where: { role: "admin" } })) === 1);
   // A client with logging off: the constraint violation below is the expected
   // result, and the shared client would print it as though something broke.
-  const quiet = new PrismaClient({ log: [] });
+  const quiet = makeClient({ log: [] });
   let rejected = false;
   try {
     await quiet.user.create({

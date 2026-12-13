@@ -8,7 +8,7 @@ import { FeatureCard } from "@/components/feature-card";
 import { FeatureFilterBar } from "@/components/feature-filter";
 import { Kicker } from "@/components/ui";
 import { Toast } from "@/components/toast";
-import type { FeatureStatus } from "@prisma/client";
+import type { FeatureStatus } from "@/generated/prisma/client";
 
 export const dynamic = "force-dynamic";
 

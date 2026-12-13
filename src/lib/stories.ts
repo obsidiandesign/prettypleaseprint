@@ -1,7 +1,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import type { Prisma, StoryStatus } from "@prisma/client";
+import type { Prisma, StoryStatus } from "@/generated/prisma/client";
 
 import { db } from "@/lib/db";
 import { record } from "@/lib/audit";

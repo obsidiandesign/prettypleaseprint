@@ -1,4 +1,4 @@
-import { Prisma, type Invite, type Role } from "@prisma/client";
+import { Prisma, type Invite, type Role } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { generateToken, hashToken } from "@/lib/tokens";
 import { inviteEmail, mailConfigured, sendMail } from "@/lib/email";

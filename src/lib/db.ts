@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { makeClient, type PrismaClient } from "../../prisma/make-client";
 
 /**
  * Next.js dev server hot-reloads modules, which would otherwise open a new
@@ -8,7 +8,7 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 export const db =
   globalForPrisma.prisma ??
-  new PrismaClient({
+  makeClient({
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 

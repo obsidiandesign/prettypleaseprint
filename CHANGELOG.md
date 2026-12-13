@@ -305,6 +305,17 @@ Notable changes. Every entry names a released version; deployments pin
 
 ### Changed
 
+- **Prisma 7.** The client now talks to Postgres through the `pg` driver
+  adapter and is generated into `src/generated/` instead of `node_modules`;
+  the datasource URL and seed command live in `prisma.config.ts`. One place
+  builds the client (`prisma/make-client.ts`) and keeps the two behaviours
+  Prisma 6 had by default: `?schema=` in `DATABASE_URL` is honoured, and an
+  unreachable database fails in 5 seconds rather than hanging. No schema or
+  migration changes, so a rollback is just the previous `PPP_TAG`. The
+  image no longer copies Prisma's engine across by hand, and the migrator
+  carries the `pg` adapter. Developers: `npm run db:generate` after a schema
+  change (`dev`, `typecheck` and `db:migrate` do it for you).
+
 - **Next.js 16.** `src/middleware.ts` is now `src/proxy.ts` (Next renamed the
   convention; behaviour is the same: the CSP nonce, the sign-in redirect and
   the session re-stamp), and the upload body cap is set through

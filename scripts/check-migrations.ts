@@ -38,12 +38,13 @@ const run = spawnSync(
   [
     "prisma", "migrate", "diff",
     "--from-migrations", "prisma/migrations",
-    "--to-schema-datamodel", "prisma/schema.prisma",
-    "--shadow-database-url", shadow,
+    "--to-schema", "prisma/schema.prisma",
     "--exit-code",
     "--script",
   ],
-  { encoding: "utf8" },
+  // The shadow database is no longer a flag: prisma.config.ts reads
+  // SHADOW_DATABASE_URL from the environment this passes on.
+  { encoding: "utf8", env: process.env },
 );
 
 // 0: identical. 2: they differ (the SQL to bridge them is on stdout).

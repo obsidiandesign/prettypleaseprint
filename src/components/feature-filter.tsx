@@ -8,7 +8,7 @@ import {
 } from "@/lib/catalog";
 import { FEATURE_FLOW, featureLabel } from "@/lib/scope";
 import type { FeatureFilter } from "@/lib/features";
-import type { FeatureStatus } from "@prisma/client";
+import type { FeatureStatus } from "@/generated/prisma/client";
 
 const STATUSES = [...FEATURE_FLOW, "Declined"] as readonly FeatureStatus[];
 

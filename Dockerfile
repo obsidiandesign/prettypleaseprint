@@ -14,8 +14,9 @@
 FROM node:24-alpine AS deps
 WORKDIR /app
 
-# Prisma's query engine is a native binary: it needs OpenSSL, and glibc shims
-# on Alpine.
+# OpenSSL and glibc shims on Alpine. The app's own Prisma client no longer has
+# a native engine (Prisma 7 talks to Postgres through the pg driver), but the
+# migrator stage below still runs Prisma's schema engine, which does.
 RUN apk add --no-cache openssl libc6-compat
 
 COPY package.json package-lock.json ./
@@ -52,14 +53,16 @@ FROM node:24-alpine AS migrator
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 
-# Exactly three packages, not the whole dependency tree: the seed imports
-# @prisma/client and nothing else, and installing the app's manifest here
-# would drag in Next and sharp just to apply a migration.
+# Exactly five packages, not the whole dependency tree: the seed reaches the
+# database through prisma/make-client.ts (the generated client, the pg adapter
+# and pg), and installing the app's manifest here would drag in Next and sharp
+# just to apply a migration.
 #
 # A generated manifest rather than `npm install <pkg>` in a bare directory,
 # because the root package.json's `overrides` have to come across. Without
-# them the Prisma CLI pulls a vulnerable deepmerge-ts through @prisma/config
-# — which is a HIGH that only shows up when you scan the published image.
+# them the Prisma CLI pulls a vulnerable `effect` (and, before Prisma 7, a
+# vulnerable deepmerge-ts) through @prisma/config — a HIGH that only shows up
+# when you scan the published image.
 # Versions are read from the real manifest so nothing can drift.
 COPY package.json /tmp/package.json
 RUN node -e "\
@@ -69,6 +72,8 @@ RUN node -e "\
         dependencies: { \
           prisma: p.devDependencies.prisma, \
           '@prisma/client': p.dependencies['@prisma/client'], \
+          '@prisma/adapter-pg': p.dependencies['@prisma/adapter-pg'], \
+          pg: p.dependencies.pg, \
           tsx: p.devDependencies.tsx, \
         }, \
         overrides: p.overrides ?? {}, \
@@ -76,6 +81,10 @@ RUN node -e "\
     " \
  && npm install --ignore-scripts --no-audit --no-fund
 
+# The config carries the datasource and seed command; the schema generates the
+# client into src/generated, which prisma/make-client.ts imports by relative
+# path. `prisma generate` needs no database.
+COPY prisma.config.ts ./
 COPY prisma ./prisma
 RUN npx prisma generate
 
@@ -113,10 +122,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# Prisma's generated client and its native engine. `serverExternalPackages`
-# keeps @prisma/client out of the bundle, so it is copied in whole.
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
+# Nothing Prisma-shaped is copied across by hand any more. The generated client
+# lives in src/generated and is compiled into the bundle, and the standalone
+# trace carries `pg` and the @prisma runtime packages it imports.
 
 # Nothing in the runtime shells out to npm — the CMD is `node server.js` — so
 # it is 17 MB of attack surface for no benefit. Removing it also drops the
