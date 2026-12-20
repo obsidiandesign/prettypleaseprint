@@ -18,6 +18,11 @@ Chosen to match the existing house style (`huere-siech` is Next 15 + Prisma,
 
 ## Getting started
 
+Use **Node 24**, the major the Docker images and CI run (`.nvmrc` names it, so
+`nvm use` picks it up; `package.json` says the same in `engines`, and npm warns
+on anything else). The Dockerfile's `node:24-alpine` is the one place that has
+to be changed by hand when the major moves.
+
 ```bash
 cp .env.example .env          # then set BETTER_AUTH_SECRET, and the BAMBUDDY_* block
 docker compose up -d          # postgres :5432, mailpit :8025

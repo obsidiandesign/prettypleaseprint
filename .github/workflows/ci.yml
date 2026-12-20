@@ -59,7 +59,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # One source of truth for the Node major, shared with `nvm use`.
+          # The Dockerfile names it too (node:24-alpine) and has to be kept in step.
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Generate the Prisma client
@@ -111,7 +113,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # One source of truth for the Node major, shared with `nvm use`.
+          # The Dockerfile names it too (node:24-alpine) and has to be kept in step.
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npx prisma generate
