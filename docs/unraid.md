@@ -99,6 +99,18 @@ docker inspect -f '{{json .NetworkSettings.Networks}}' swag | grep -q '"proxynet
 Until the stack is up, SWAG answers that hostname with a `502`. That is
 expected.
 
+The conf also refuses requests whose `Next-Action` header is not a well-formed
+Server Action ID (exactly 42 lowercase hex characters, which every real one
+is). Those come from scanners probing the internet for Next.js flaws, not from
+the app's pages; the app turns them away on its own, but each one writes a
+stack trace to `docker logs ppp-app`. If you installed the conf before this
+rule existed, copy it again and restart SWAG. Refused requests show up in
+SWAG's access log as `400`:
+
+```bash
+grep ' 400 ' /mnt/user/appdata/swag/log/nginx/access.log | tail
+```
+
 ## 3. The stack in Compose Manager
 
 1. **Docker tab → Add New Stack**, named e.g. `pretty-please-print`.

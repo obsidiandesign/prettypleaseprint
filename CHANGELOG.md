@@ -305,6 +305,18 @@ Notable changes. Every entry names a released version; deployments pin
 
 ### Changed
 
+- **Node 24 is now written down.** `.nvmrc` (CI reads it too) and an `engines`
+  field in `package.json` name the major the images already ran, so a
+  developer on another Node is told rather than left to find out. No change
+  to what is deployed.
+
+- **The SWAG conf turns away malformed Server Action IDs.** Internet scanners
+  probe `Next-Action: x` and random 40-character IDs; the app always refused
+  them, but each wrote a stack trace to the log. Real IDs are 42 lowercase hex
+  characters, so the proxy returns `400` for anything else and passes the
+  rest through untouched. Copy `pretty-please-print.subdomain.conf` again and
+  restart SWAG to pick it up.
+
 - **Prisma 7.** The client now talks to Postgres through the `pg` driver
   adapter and is generated into `src/generated/` instead of `node_modules`;
   the datasource URL and seed command live in `prisma.config.ts`. One place
