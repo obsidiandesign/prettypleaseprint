@@ -51,6 +51,12 @@ RUN npm run build
 # would ship well over a gigabyte to apply one migration.
 FROM node:24-alpine AS migrator
 WORKDIR /app
+
+# Take Alpine's security fixes at build time. The node base image is rebuilt on
+# its own schedule, so a fixed package (busybox, CVE-2026-124747) can sit in
+# Alpine's repository while the tag still ships the vulnerable one, and the
+# published-image scan fails on it. Both stages that are published do this.
+RUN apk upgrade --no-cache
 RUN apk add --no-cache openssl libc6-compat
 
 # Exactly five packages, not the whole dependency tree: the seed reaches the
@@ -105,6 +111,12 @@ CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && ./node_modules/.b
 # ---------------------------------------------------------------------------
 FROM node:24-alpine AS runner
 WORKDIR /app
+
+# Take Alpine's security fixes at build time. The node base image is rebuilt on
+# its own schedule, so a fixed package (busybox, CVE-2026-124747) can sit in
+# Alpine's repository while the tag still ships the vulnerable one, and the
+# published-image scan fails on it. Both stages that are published do this.
+RUN apk upgrade --no-cache
 
 RUN apk add --no-cache openssl libc6-compat
 

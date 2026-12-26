@@ -474,6 +474,11 @@ Notable changes. Every entry names a released version; deployments pin
 
 ### Fixed
 
+- **The published images pick up Alpine's security fixes at build time.** The
+  `runner` and `migrator` stages run `apk upgrade`, so a fixed package no
+  longer waits for the Node base image to be rebuilt. Prompted by
+  CVE-2026-124747 (busybox `wget`), which failed the published-image scan.
+
 - **Images run Node 24.** Node 22 has been maintenance-only since October
   2025 and stops getting security fixes on 2027-04-30. Node 24 is supported
   until 2028-04-30. The Dockerfile, CI and `@types/node` (24.19.2) move
