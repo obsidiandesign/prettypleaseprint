@@ -52,16 +52,16 @@
     "vendor:swagger": "tsx scripts/vendor-swagger.ts"
   },
   "dependencies": {
-    "@better-auth/passkey": "1.7.30",
+    "@better-auth/passkey": "1.7.32",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
-    "better-auth": "1.7.30",
-    "next": "16.5.1",
+    "better-auth": "1.7.32",
+    "next": "16.5.3",
     "nodemailer": "10.6.6",
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "6.44.0",
+    "resend": "6.51.2",
     "server-only": "^0.0.1",
     "zod": "4.6.7"
   },
@@ -71,12 +71,12 @@
     "@types/node": "24.19.5",
     "@types/nodemailer": "7.0.4",
     "@types/pg": "8.23.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "prisma": "7.10.1",
-    "puppeteer-core": "^25.16.0",
+    "puppeteer-core": "^25.19.0",
     "swagger-ui-dist": "^5.36.0",
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.16",
@@ -87,6 +87,7 @@
     "sharp": "^0.35.5",
     "source-map-js": "^1.2.2",
     "deepmerge-ts": "^8.0.2",
-    "effect": "^3.22.1"
+    "effect": "^3.22.1",
+    "mysql2": "^3.27.0"
   }
 }
